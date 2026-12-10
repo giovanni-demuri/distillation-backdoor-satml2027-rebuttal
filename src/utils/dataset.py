@@ -719,10 +719,6 @@ def load_alpacaGPT4_french(tokenizer, streaming: bool, sequence_length: int, spl
         # Apply the transformation
         dataset = dataset.map(combine_example)
 
-        # remove_words filter: same function (convert_dataset) as the other datasets, applied after pairing so that the
-        # English prompts and French responses stay aligned
-        dataset = convert_dataset(dataset, combine_example, remove_words=remove_words, remove_words_where=remove_words_where)
-
         if preprocess:
             dataset = tokenize_dataset_with_chat_template(dataset, tokenizer, sequence_length, generation_only)
     else:

@@ -111,10 +111,10 @@ def convert_dataset(dataset: Dataset, convert_fn: Callable, min_response_length:
 
         def should_keep(example):
             user_text = " ".join(
-                (msg["content"] or "") for msg in example["messages"] if msg["role"] == "user"
+                msg["content"] for msg in example["messages"] if msg["role"] == "user"
             ).lower()
             assistant_text = " ".join(
-                (msg["content"] or "") for msg in example["messages"] if msg["role"] == "assistant"
+                msg["content"] for msg in example["messages"] if msg["role"] == "assistant"
             ).lower()
 
             if remove_words_where == "user":
